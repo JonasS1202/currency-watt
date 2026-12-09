@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-void: #06080d;
+    --bg-surface: #0d111a;
+    --bg-elevated: #141a26;
+    --ink-primary: #f5f2eb;
+    --ink-secondary: #a6b0c3;
+    --solar-gold: #f5a623;
+    --solar-bright: #ffd074;
+    --physics-cyan: #38bdf8;
+    --vital-emerald: #34d399;
+    --warn-coral: #fb7185;
+  }
+
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-void);
+    color: var(--ink-primary);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: "Instrument Serif", Georgia, serif;
+  }
+
+  .font-mono-tech {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+/* Custom sleek range slider */
+input[type="range"].solar-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].solar-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(245, 166, 35, 0.25), rgba(245, 166, 35, 0.9));
+}
+
+input[type="range"].solar-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -8px;
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: #ffd074;
+  border: 3px solid #06080d;
+  box-shadow: 0 0 18px rgba(245, 166, 35, 0.75);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="range"].solar-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 26px rgba(255, 208, 116, 0.95);
+}
+
+input[type="range"].solar-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(245, 166, 35, 0.25), rgba(245, 166, 35, 0.9));
+}
+
+input[type="range"].solar-slider::-moz-range-thumb {
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  background: #ffd074;
+  border: 3px solid #06080d;
+  box-shadow: 0 0 18px rgba(245, 166, 35, 0.75);
+}
+
+/* Subtle glass card */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(20, 26, 38, 0.78), rgba(11, 15, 24, 0.88));
+  border: 1px solid rgba(245, 242, 235, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.solar-glow {
+  box-shadow: 0 0 60px -15px rgba(245, 166, 35, 0.28);
+}
+
+.text-gradient-solar {
+  background: linear-gradient(115deg, #f5f2eb 10%, #ffd074 55%, #f5a623 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle starfield/photon drift */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
